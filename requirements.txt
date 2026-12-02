@@ -1,0 +1,12 @@
+aiogram>=3.0.0
+openai>=1.0.0
+aiohttp
+psutil
+apscheduler
+duckduckgo-search
+icalendar
+feedparser
+python-dateutil
+google-api-python-client
+google-auth-oauthlib
+python-dotenv
