@@ -1,33 +1,48 @@
-Frank AI Assistant (Telegram Bot)
+# Frank AI Assistant (Python / Telegram Bot)
 
-An asynchronous personal AI assistant for Telegram built with Python and aiogram 3, integrating OpenAI (gpt-4o-mini), Gmail API, iCloud Calendar (iCal), real-time weather, OpenStreetMap geocoding, web search, and RSS news aggregation.
+An asynchronous personal AI assistant built with **Python 3.10+** and **aiogram 3**, featuring OpenAI integration (`gpt-4o-mini`), automated daily briefings, email and calendar management, real-time web search, and system health monitoring.
 
-Key Features
+## Key Features
 
-⚬ Scheduled Daily Briefings: Automated morning, afternoon, and evening digests (07:30, 14:00, 20:00) combining today's calendar schedule, recent Gmail messages, and top RSS headlines.
-⚬ Context-Aware Q&A: Answers user queries enriched with live weather data (Open-Meteo), local map lookups (OpenStreetMap Nominatim), and DuckDuckGo search results.
-⚬ System Health Monitoring: Background task tracking host battery status with low-battery alerts and optional UptimeRobot heartbeat pings.
+- **Scheduled Daily Briefings:** Automated morning, afternoon, and evening digests (07:30, 14:00, 20:00) combining Gmail messages, iCloud Calendar events, and RSS news headlines.
+- **Context-Aware AI Assistant:** Generates responses enriched with real-time weather data (Open-Meteo), geocoding (OpenStreetMap Nominatim), and DuckDuckGo search results.
+- **System Health Monitoring:** Tracks host battery status, sends low-battery alerts, and supports optional UptimeRobot heartbeat monitoring.
+- **Asynchronous Architecture:** Handles user requests and scheduled background tasks using `asyncio`, `aiohttp`, and `APScheduler`.
 
-Tech Stack
+## Tech Stack
 
-⚬ Framework: Python 3.10+, aiogram 3, APScheduler, aiohttp
-⚬ AI & Search: OpenAI API (gpt-4o-mini), duckduckgo-search
-⚬ Integrations: Google Gmail API (google-api-python-client), icalendar, feedparser, psutil
+- **Core:** Python 3.10+, aiogram 3, aiohttp, APScheduler.
+- **AI & Search:** OpenAI API (`gpt-4o-mini`), DuckDuckGo Search.
+- **Integrations:** Gmail API, iCloud Calendar (iCal), Open-Meteo, OpenStreetMap, RSS.
+- **System Monitoring:** psutil, UptimeRobot.
 
-Setup & Installation
+## How to Run
 
-1. Clone the repository:
-   git clone https://github.com/Bakha-i/Frank-AI-Assistant.git
-   cd Frank-AI-Assistant
-   
-2. Create a virtual environment and install dependencies:
-   python3 -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-   pip install -r requirements.txt
-   
-3. Configure environment variables:
-   cp .env.example .env
-   
-   Fill in your BOT_TOKEN, ADMIN_CHAT_ID, and OPENAI_API_KEY inside .env. (Optional: place your Google OAuth token.json in the root directory to enable Gmail summaries.)
-4. Run the bot:
-   python bot.py
+Clone the repository:
+
+```bash
+git clone https://github.com/Bakha-i/Frank-AI-Assistant.git
+cd Frank-AI-Assistant
+```
+
+Create a virtual environment and install dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Configure environment variables:
+
+```bash
+cp .env.example .env
+```
+
+Set `BOT_TOKEN`, `ADMIN_CHAT_ID`, and `OPENAI_API_KEY` in `.env`. Optionally, add your Google OAuth `token.json` to enable Gmail integration.
+
+Start the bot:
+
+```bash
+python bot.py
+```
